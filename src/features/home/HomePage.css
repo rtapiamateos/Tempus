@@ -1,0 +1,28 @@
+.home--desktop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-top: 32px;
+}
+.home__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.home__chips--scroll {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -16px;
+  padding: 2px 16px;
+}
+.home__h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  margin-bottom: 10px;
+}

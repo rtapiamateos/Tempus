@@ -1,0 +1,88 @@
+.zone {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.zone__hero {
+  position: relative;
+  isolation: isolate;
+  padding: 18px 16px;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  color: #fff;
+  border: var(--line) solid var(--border);
+  border-radius: var(--r);
+  background-size: cover;
+  background-position: center 60%;
+  overflow: hidden;
+}
+.zone__hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 20%, rgba(15, 22, 32, 0.7));
+}
+:root[data-theme="dark"] .zone__hero::before {
+  background: linear-gradient(180deg, rgba(15, 22, 50, 0.5), rgba(15, 22, 32, 0.85));
+}
+.zone__hero .eyebrow {
+  color: rgba(255, 255, 255, 0.85);
+}
+.zone__hero h1 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.ztable {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ztable th,
+.ztable td {
+  padding: 8px 4px;
+  text-align: center;
+  border-top: 1px solid var(--border-soft);
+}
+.ztable thead th {
+  border-top: none;
+  font-size: 12.5px;
+  color: var(--text-soft);
+  text-transform: capitalize;
+}
+.ztable th[scope="row"],
+.ztable thead th:first-child {
+  text-align: left;
+}
+.ztable__place {
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+}
+.ztable__place:hover strong {
+  text-decoration: underline;
+}
+.ztable__cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+}
+.ztable__cell:hover {
+  background: var(--surface-2);
+}
+.ztable__sk {
+  display: inline-block;
+  width: 54px;
+  height: 52px;
+}

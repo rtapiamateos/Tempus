@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tempus · Cinco pronósticos, una decisión</title>
+    <meta name="description" content="Compara el pronóstico de AEMET, Yr, OpenWeather, ECMWF, AROME y más para la montaña y la ciudad, con un consenso y un indicador de fiabilidad." />
+    <meta name="theme-color" content="#3A7CA5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F1620" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./img/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./img/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" href="./img/icons/apple-touch-icon.png" />
+    <meta property="og:title" content="Tempus · Cinco pronósticos, una decisión" />
+    <meta property="og:description" content="Compara cinco fuentes meteorológicas para la montaña y la ciudad." />
+    <meta property="og:image" content="./og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Aplica el tema antes de pintar para evitar el parpadeo claro/oscuro.
+      try {
+        var s = JSON.parse(localStorage.getItem("tempus:settings") || "{}").state || {};
+        var th = s.theme || "system";
+        if (th === "system") th = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = th;
+        if (s.lang) document.documentElement.lang = s.lang;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Tempus necesita JavaScript para consultar las fuentes meteorológicas.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+.aw {
+  position: relative;
+  flex: none;
+  background: var(--icon-backdrop);
+  border-radius: 50%;
+}
+.aw__part {
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Sol */
+.aw__sun,
+.aw__moon {
+  position: absolute;
+  inset: 4% 4% 4% 4%;
+}
+.aw__sun--behind {
+  inset: 0 22% 34% 0;
+}
+.aw__rays {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: aw-spin 24s linear infinite;
+}
+.aw__core {
+  inset: 24%;
+  width: 52%;
+  height: 52%;
+  animation: aw-pulse 4s ease-in-out infinite;
+}
+.aw__moonimg {
+  inset: 10%;
+  width: 80%;
+  height: 80%;
+}
+.aw__star {
+  width: 22%;
+  animation: aw-twinkle 3s ease-in-out infinite;
+}
+.aw__star--1 {
+  right: -6%;
+  top: 4%;
+}
+.aw__star--2 {
+  right: 10%;
+  top: 40%;
+  width: 14%;
+  animation-delay: 1.4s;
+}
+
+/* Nubes */
+.aw__cloud {
+  width: 74%;
+  left: 18%;
+  top: 34%;
+  animation: aw-float 6s ease-in-out infinite;
+}
+.aw--clear .aw__cloud,
+.aw--mostly-sunny .aw__cloud {
+  width: 50%;
+  left: 44%;
+  top: 50%;
+}
+.aw__cloud--back {
+  width: 56%;
+  left: 4%;
+  top: 22%;
+  opacity: 0.9;
+  animation-delay: -3s;
+}
+
+/* Precipitación */
+.aw__fall {
+  width: 11%;
+  top: 70%;
+  opacity: 0;
+  animation: aw-fall 1.3s linear infinite;
+}
+.aw__fall--snowflake {
+  width: 14%;
+  animation: aw-snow 2.8s linear infinite;
+}
+.aw__fall--hail {
+  width: 9%;
+}
+.aw__fall--0 { left: 30%; animation-delay: 0s; }
+.aw__fall--1 { left: 50%; animation-delay: 0.45s; }
+.aw__fall--2 { left: 70%; animation-delay: 0.9s; }
+.aw__fall--3 { left: 40%; animation-delay: 0.25s; }
+.aw__fall--4 { left: 60%; animation-delay: 0.7s; }
+.aw__fall--snowflake.aw__fall--1 { animation-delay: 0.9s; }
+.aw__fall--snowflake.aw__fall--2 { animation-delay: 1.8s; }
+
+.aw__bolt {
+  width: 26%;
+  left: 44%;
+  top: 62%;
+  animation: aw-flash 3.2s steps(1) infinite;
+}
+
+.aw__mist {
+  width: 70%;
+  left: 15%;
+  animation: aw-drift 5s ease-in-out infinite alternate;
+}
+.aw__mist--1 { top: 72%; }
+.aw__mist--2 { top: 84%; animation-delay: -2.5s; }
+.aw__mist--fast { animation-duration: 1.8s; }
+.aw--wind .aw__mist--1 { top: 30%; }
+.aw--wind .aw__mist--2 { top: 56%; }
+
+@keyframes aw-spin { to { transform: rotate(360deg); } }
+@keyframes aw-pulse { 50% { transform: scale(1.05); } }
+@keyframes aw-twinkle { 50% { opacity: 0.3; transform: scale(0.8); } }
+@keyframes aw-float { 50% { transform: translateX(4%); } }
+@keyframes aw-fall {
+  0% { opacity: 0; transform: translateY(-10%); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(220%); }
+}
+@keyframes aw-snow {
+  0% { opacity: 0; transform: translate(0, -10%) rotate(0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(40%, 180%) rotate(120deg); }
+}
+@keyframes aw-flash {
+  0%, 60%, 70% { opacity: 0; }
+  62%, 68%, 72% { opacity: 1; }
+}
+@keyframes aw-drift { to { transform: translateX(10%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aw__part { animation: none !important; opacity: 1 !important; }
+}

@@ -1,0 +1,73 @@
+/* Tokens de diseño de Tempus: paleta del brief, tipografía y espaciado. */
+:root {
+  --ink: #1f2a37;
+  --snow: #f6f4ef;
+  --glacier: #3a7ca5;
+  --glacier-strong: #2d6487;
+  --coral: #e07a5f;
+  --pine: #3d6b4f;
+  --mist: #c9ced6;
+  --storm: #6b7280;
+  --sun: #f2c14e;
+  --night: #0f1620;
+  --ice: #a9d6e5;
+
+  /* Semánticos (modo claro) */
+  --bg: var(--snow);
+  --surface: #ffffff;
+  --surface-2: #fbfaf7;
+  --text: var(--ink);
+  --text-soft: #4b5563;
+  --text-faint: #6b7280;
+  --border: var(--ink);
+  --border-soft: #d9dce1;
+  --primary: var(--glacier);
+  --primary-text: #ffffff;
+  --accent: var(--coral);
+  --outlier-bg: #fbe4dc;
+  --focus: #e07a5f;
+  --contours-opacity: 0.09;
+  --shadow: 0 1px 0 rgba(31, 42, 55, 0.04), 0 8px 24px -12px rgba(31, 42, 55, 0.18);
+  --icon-backdrop: transparent;
+
+  --agree-high: #3d6b4f;
+  --agree-medium: #d99a1e;
+  --agree-low: #c2410c;
+
+  --font: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+  --line: 1.5px;
+  --header-h: 72px;
+  --sidebar-w: 300px;
+  --panel-w: 440px;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: var(--night);
+  --surface: #172231;
+  --surface-2: #1c2a3c;
+  --text: #e8ecf1;
+  --text-soft: #b6c0cc;
+  --text-faint: #8b97a6;
+  --border: #4a5a6e;
+  --border-soft: #2a3a4e;
+  --primary: var(--ice);
+  --primary-text: var(--night);
+  --outlier-bg: rgba(224, 122, 95, 0.22);
+  --contours-opacity: 0.12;
+  --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  /* Los iconos tienen contorno oscuro: en modo oscuro les damos un halo claro sutil. */
+  --icon-backdrop: radial-gradient(closest-side, rgba(232, 236, 241, 0.16), transparent);
+
+  --agree-high: #6fbf8a;
+  --agree-medium: #f2c14e;
+  --agree-low: #f08a6b;
+
+  color-scheme: dark;
+}

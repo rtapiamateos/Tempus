@@ -1,0 +1,19 @@
+.wicon {
+  display: inline-block;
+  object-fit: contain;
+  flex: none;
+  background: var(--icon-backdrop);
+  border-radius: 50%;
+}
+
+.uiicon {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
